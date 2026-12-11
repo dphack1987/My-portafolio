@@ -7,8 +7,8 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "David Parra - Cybersecurity Specialist & Full-Stack Developer",
-  description: "Portfolio de David Parra - Especialista en Ciberseguridad y Desarrollador Full-Stack",
+  title: "David Parra - WSA 2026 Nominee | Enterprise Security Architect",
+  description: "Portfolio de David Parra - Arquitecto de Seguridad Enterprise nominado al WSA 2026. Experto en desarrollo de soluciones digitales innovadoras en Negocios y Comercio.",
 };
 
 export default function RootLayout({

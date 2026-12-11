@@ -7,11 +7,43 @@ import { useLanguage } from "@/contexts/LanguageContext";
 const getProjects = (language: 'en' | 'es') => [
   {
     id: 1,
+    title: language === 'es' ? "Salento a la Mano - NOMINADO WSA 2026" : "Salento a la Mano - WSA 2026 NOMINEE",
+    description: language === 'es'
+      ? "NOMINADO AL PREMIO WSA 2026 como la solución digital más innovadora en Negocios y Comercio de Colombia (24ª edición). Plataforma de turismo digital líder con 70+ negocios verificados, guía bilingüe ES/EN y SEO avanzado."
+      : "WSA 2026 NOMINEE as the most innovative digital solution in Business & Commerce in Colombia (24th edition). Leading digital tourism platform with 70+ verified businesses, bilingual guide ES/EN and advanced SEO.",
+    details: language === 'es'
+      ? [
+          "🌟 NOMINADO WSA 2026 - Categoría Negocios y Comercio",
+          "70+ negocios integrados verificados",
+          "Guía bilingüe Español/Inglés",
+          "SEO avanzado con posicionamiento orgánico",
+          "Sistema de reservas en tiempo real",
+          "Integración con pagos electrónicos",
+          "Mapa interactivo de la región"
+        ]
+      : [
+          "🌟 WSA 2026 NOMINEE - Business & Commerce Category",
+          "70+ integrated verified businesses",
+          "Bilingual guide Spanish/English",
+          "Advanced SEO with organic positioning",
+          "Real-time booking system",
+          "Electronic payment integration",
+          "Interactive regional map"
+        ],
+    tools: ["React", "Next.js", "TypeScript", "SEO", "CI/CD"],
+    tags: language === 'es'
+      ? ["WSA 2026 NOMINADO", "Turismo Digital", "SEO", "React"]
+      : ["WSA 2026 NOMINEE", "Digital Tourism", "SEO", "React"],
+    link: "https://www.salentoalamano.com",
+    award: true
+  },
+  {
+    id: 2,
     title: "Mapa Turístico del Quindío",
-    description: language === 'es' 
+    description: language === 'es'
       ? "Plataforma turística completa para la región del Quindío, con mapas interactivos, atracciones turísticas, hoteles y negocios locales."
       : "A comprehensive tourism platform for the Quindío region, featuring interactive maps, tourist attractions, hotels, and local businesses.",
-    details: language === 'es' 
+    details: language === 'es'
       ? [
           "Integración de mapas interactivos",
           "Gestión de paquetes turísticos",
@@ -25,13 +57,13 @@ const getProjects = (language: 'en' | 'es') => [
           "Responsive design for all devices"
         ],
     tools: ["React", "Next.js", "Tailwind CSS", "Interactive Maps"],
-    tags: language === 'es' 
+    tags: language === 'es'
       ? ["Desarrollo Web", "Turismo", "UX/UI"]
       : ["Web Development", "Tourism", "UX/UI"],
     link: "https://www.mapaturisticodelquindio.com"
   },
   {
-    id: 2,
+    id: 3,
     title: language === 'es' ? "Análisis de Ciberseguridad & Pruebas de Penetración" : "Cybersecurity Analysis & Penetration Testing",
     description: language === 'es'
       ? "Experto en evaluación de vulnerabilidades y pruebas de penetración para aplicaciones web, redes y sistemas. Especializado en implementación de protocolos de seguridad y forense digital."
@@ -56,7 +88,7 @@ const getProjects = (language: 'en' | 'es') => [
     link: "https://github.com/dphack1987"
   },
   {
-    id: 3,
+    id: 4,
     title: language === 'es' ? "Herramientas de Seguridad & Automatización" : "Security Tools & Automation",
     description: language === 'es'
       ? "Desarrollo de herramientas de seguridad personalizadas y scripts de automatización para evaluación de vulnerabilidades y fortalecimiento de sistemas."
@@ -91,11 +123,18 @@ export default function Projects() {
         <h2 className="text-3xl font-bold mb-8 text-center">{t('projects.title')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
-            <Card key={project.id} className="p-6 hover:shadow-lg transition-shadow duration-300">
+            <Card key={project.id} className={`p-6 hover:shadow-lg transition-shadow duration-300 ${project.award ? 'border-4 border-yellow-400' : ''}`}>
               <div className="flex flex-col h-full">
+                {project.award && (
+                  <div className="mb-3">
+                    <span className="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-3 py-1 rounded-full text-xs font-bold">
+                      {t('projects.award')}
+                    </span>
+                  </div>
+                )}
                 <h3 className="text-xl font-semibold mb-3">{project.title}</h3>
                 <p className="text-gray-600 mb-4">{project.description}</p>
-                
+
                 <div className="space-y-4 mt-auto">
                   <div className="space-y-2">
                     <h4 className="font-medium text-sm">{t('projects.keyFeatures')}:</h4>
@@ -105,7 +144,7 @@ export default function Projects() {
                       ))}
                     </ul>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <h4 className="font-medium text-sm">{t('projects.toolsUsed')}:</h4>
                     <div className="flex flex-wrap gap-2">
